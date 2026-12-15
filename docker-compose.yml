@@ -19,21 +19,21 @@ services:
       CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qk
 
   producer:
-    build:
-      context: ..
-      dockerfile: producer/Dockerfile
+    image: kafka-producer:latest
     container_name: producer
     depends_on:
       - kafka
+    environment:
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:9092
     ports:
       - "8088:8088"
 
   consumer:
-    build:
-      context: ..
-      dockerfile: consumer/Dockerfile
+    image: kafka-consumer:latest
     container_name: consumer
     depends_on:
       - kafka
+    environment:
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:9092
     ports:
       - "8089:8089"
